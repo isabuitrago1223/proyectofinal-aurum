@@ -3,12 +3,18 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql" // o mysql, sqlite, etc.
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
-model User {
-  id    Int    @id @default(autoincrement())
-  name  String
-  email String @unique
+model user {
+  id   Int    @id @default(autoincrement())
+  name String
+}
+
+model usuario {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  email     String   @unique(map: "Usuario_email_key")
+  createdAt DateTime @default(now())
 }
