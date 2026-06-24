@@ -1,20 +1,46 @@
-generator client {
-  provider = "prisma-client-js"
-}
-
+// Configuración de la base de datos
 datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
-model user {
-  id   Int    @id @default(autoincrement())
-  name String
+generator client {
+  provider = "prisma-client-js"
 }
 
-model usuario {
+// TABLAS DE AURUM
+model Usuario {
   id        Int      @id @default(autoincrement())
   nombre    String
-  email     String   @unique(map: "Usuario_email_key")
+  correo    String   @unique
+  password  String
+  rol       String   @default("cliente") // cliente o admin
+  pedidos   Pedido[]
   createdAt DateTime @default(now())
+}
+
+model Producto {
+  id          Int       @id @default(autoincrement())
+  nombre      String
+  descripcion String    @db.Text
+  precio      Float
+  imagen      String?
+  stock       Int       @default(0)
+  categoria   Categoria @relation(fields: [categoriaId], references: [id])
+  categoriaId Int
+}
+
+model Categoria {
+  id        Int        @id @default(autoincrement())
+  nombre    String     @unique
+  productos Producto[]
+}
+
+model Pedido {
+  id        Int      @id @default(autoincrement())
+  fecha     DateTime @default(now())
+  estado    String   @default("pendiente") // pendiente, enviado, entregado
+  total     Float
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id])
+  usuarioId Int
 }
